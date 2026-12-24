@@ -12,7 +12,7 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import SizeGuideModal, { type SizeGuideType } from "./SizeGuideModal";
 
-type Variant = { id: string; size: string; stock?: number };
+type Variant = { id?: string; size: string; stock?: number };
 
 type ProductModalItem = {
   id?: string;
@@ -115,7 +115,7 @@ export default function ProductModal({
                 <label className="block mb-1 text-xs text-primary">{t("size")}</label>
                 <select value={size ?? ""} onChange={(e) => setSize(e.target.value)} className="w-full rounded border px-2 py-1">
                   {p.product_variants?.map((v: Variant) => (
-                    <option key={v.id} value={v.size}>{v.size}</option>
+                    <option key={v.size} value={v.size}>{v.size}</option>
                   ))}
                 </select>
               </div>
