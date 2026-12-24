@@ -12,7 +12,7 @@
   --color-foreground: var(--foreground);
   --color-main: var(--main);
   --font-sans: var(--font-inter);
-  --font-display: var(--font-inter);
+  --font-display: var(--font-roboto);
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 

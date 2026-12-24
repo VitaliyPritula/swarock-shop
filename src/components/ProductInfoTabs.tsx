@@ -76,7 +76,7 @@ export default function ProductInfoTabs({ name, material, description }: Props) 
 
         {sent && (
           <p className="mb-4 text-center text-sm text-green-700" role="status">
-            {t("reviews.sent")}пк
+            {t("reviews.sent")}
           </p>
         )}
 

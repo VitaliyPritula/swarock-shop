@@ -105,7 +105,8 @@
       "muzyka": "Music",
       "plakaty": "Posters",
       "kvytky": "Tickets"
-    }
+    },
+    "recommended": "You may also like"
   },
   "ProductActions": {
     "size": "Size",
@@ -227,7 +228,25 @@
     "submitting": "Placing order…",
     "confirm": "Place order",
     "submitError": "Could not place the order",
-    "genericError": "Something went wrong"
+    "genericError": "Something went wrong",
+    "orderTitle": "Checkout",
+    "loginTitle": "Returning customers",
+    "loginSubtitle": "Sign in to your account",
+    "password": "Password",
+    "loginSubmit": "Continue checkout",
+    "guestTitle": "New customers",
+    "guestText": "Continue as a guest, you can create an account during checkout",
+    "guestSubmit": "Continue checkout",
+    "stepDelivery": "Delivery",
+    "stepPayment": "Payment",
+    "stepConfirm": "Confirmation",
+    "backHome": "Back to home",
+    "toPayment": "Go to payment",
+    "payNow": "Pay",
+    "startFromDelivery": "Please fill in delivery details first",
+    "paidTitle": "Payment successful",
+    "paidThanks": "SvaROCK thanks you for your order!",
+    "paidEmail": "An email with your order number has been sent to you."
   },
   "Wishlist": {
     "emptyTitle": "Your wishlist is empty",
@@ -322,7 +341,18 @@
         "excerpt": "Take a look at the latest additions to our store.",
         "content": "New clothing and merchandise collections are added to the catalog. Check the new arrivals section to keep up with the latest releases."
       }
-    }
+    },
+    "pageTitle": "Blog",
+    "searchPlaceholder": "Search the blog",
+    "noResults": "Nothing found",
+    "pagination": "Blog pages",
+    "comments": "Comments",
+    "leaveComment": "Leave a comment",
+    "name": "Name",
+    "email": "Email",
+    "comment": "Comment",
+    "send": "Send",
+    "commentSent": "Thanks! Your comment has been sent for review."
   },
   "Payment": {
     "delivery1": {

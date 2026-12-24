@@ -55,12 +55,12 @@ export function Hero() {
             <Image
               src={slide.image}
               alt={t(slide.titleKey)}
-              className="h-[280px] w-full object-cover opacity-90 sm:h-[380px] lg:h-[520px]"
+              className="h-[280px] w-full object-cover opacity-90 sm:h-[380px] lg:h-[549px]"
               priority={index === 0}
             />
-            {/* Text */}
-            <div className="absolute w-full bottom-0 bg-gradient-to-b from-black/50 to-transparent p-4 text-center sm:p-6">
-              <p className="mx-auto max-w-3xl text-xs leading-relaxed text-white/80 sm:text-sm">
+            {/* Caption band: 60px dark blur strip, as in Figma */}
+            <div className="absolute bottom-0 flex h-[60px] w-full items-center bg-black/50 backdrop-blur-[5px]">
+              <p className="mx-auto w-full max-w-[1110px] truncate px-4 font-display text-[14px] text-white sm:text-[22px]">
                 {t('heroText')}
               </p>
             </div>

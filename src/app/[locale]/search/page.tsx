@@ -29,10 +29,26 @@ export default async function SearchPage({ searchParams }: Props) {
         }))
     : [];
 
+  const results = databaseProducts.length > 0 ? databaseProducts : fallbackProducts;
+  // Design "Поиск (ошибка)": when nothing matches, suggest popular products.
+  const recommended = results.length === 0
+    ? localProducts
+        .filter((product) => product.isPopular)
+        .slice(0, 6)
+        .map((product) => ({
+          slug: product.slug,
+          name: t(`items.${product.translationKey}.name`),
+          price: product.price,
+          image_url: product.imageKey,
+          material: t(`items.${product.translationKey}.material`),
+        }))
+    : undefined;
+
   return (
     <CatalogView
       title={q ? catalogT("searchResultsTitle", { query: q }) : catalogT("searchTitle")}
-      products={databaseProducts.length > 0 ? databaseProducts : fallbackProducts}
+      products={results}
+      recommended={recommended}
     />
   );
 }

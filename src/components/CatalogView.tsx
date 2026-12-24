@@ -7,6 +7,7 @@ import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
 import { useMemo, useState } from "react";
 import { ProductCard, type ProductCardData } from "./ProductCard";
+import { SectionTitle } from "./SectionTitle";
 
 type Product = ProductCardData & {
   id: string;
@@ -57,7 +58,7 @@ function normalizeColor(color: string | null | undefined) {
 function FilterGroup({ title, children, defaultOpen = true }: { title: string; children: React.ReactNode; defaultOpen?: boolean }) {
   const [open, setOpen] = useState(defaultOpen);
   return (
-    <div className="border-b border-border py-4">
+    <div className="border-b border-border px-1 py-4">
       <button
         onClick={() => setOpen(!open)}
         className="flex w-full items-center justify-between text-left font-display text-sm uppercase tracking-widest"
@@ -100,10 +101,13 @@ export function CatalogView({
   title,
   products,
   activeCategorySlug,
+  recommended,
 }: {
   title: string;
   products: Product[];
   activeCategorySlug?: string;
+  // Shown under the "no results" message (search page).
+  recommended?: ProductCardData[];
 }) {
   const t = useTranslations("Catalog");
   const locale = useLocale();
@@ -515,7 +519,19 @@ export function CatalogView({
               )}
 
               {pageItems.length === 0 ? (
-                <p className="py-16 text-center text-primary">{t("noResults")}</p>
+                <div className="py-10 text-center">
+                  <p className="text-primary">{t("noResults")}</p>
+                  {recommended && recommended.length > 0 && (
+                    <div className="mt-10">
+                      <SectionTitle>{t("recommended")}</SectionTitle>
+                      <div className="grid grid-cols-2 gap-4 text-left md:grid-cols-3">
+                        {recommended.map((p) => (
+                          <ProductCard key={p.slug} p={p} />
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
               ) : view === "grid" ? (
                 <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
                   {pageItems.map((p) => (
